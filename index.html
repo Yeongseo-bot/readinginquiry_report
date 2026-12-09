@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>지구과학 독서 연계 탐구 활동지 도우미</title>
+  <link rel="stylesheet" href="vendor/pretendard/pretendardvariable-dynamic-subset.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <h1>지구과학 독서 연계 탐구 활동지</h1>
+        <p>질문에 답을 쓰면 활동지 양식에 그대로 채워지고, PDF로 저장할 수 있어요.</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="btnSaveJson" title="작성 중인 내용을 파일로 저장(다른 컴퓨터에서 이어서 쓰기)">작업 저장</button>
+      <label class="btn ghost" title="저장해 둔 작업 파일 불러오기">불러오기<input type="file" id="fileLoad" accept=".json,application/json" hidden /></label>
+      <button class="btn ghost" id="btnPrint" title="인쇄 창에서 'PDF로 저장'을 고르면 글자를 선택할 수 있는 PDF가 만들어집니다">인쇄</button>
+      <button class="btn primary" id="btnPdf">PDF 다운로드</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" id="panel">
+      <!-- 1. 학생 정보 -->
+      <section class="card">
+        <h2><span class="step">1</span>학생 정보</h2>
+        <div class="row3">
+          <label>반<input type="text" data-bind="cls" inputmode="numeric" maxlength="3" /></label>
+          <label>번호<input type="text" data-bind="num" inputmode="numeric" maxlength="3" /></label>
+          <label class="grow">이름<input type="text" data-bind="name" maxlength="20" /></label>
+        </div>
+      </section>
+
+      <!-- 2. 탐구 내용 쓰기 -->
+      <section class="card">
+        <div class="card-head">
+          <h2><span class="step">2</span>활동지 쓰기</h2>
+          <div class="seg" role="group" aria-label="보기 방식">
+            <button type="button" data-view="step">한 문항씩</button>
+            <button type="button" data-view="all">전체 보기</button>
+          </div>
+        </div>
+        <p class="muted">질문에 답을 쓰면 오른쪽 활동지에 바로 들어갑니다. 활동지의 칸을 누르면 그 질문으로 이동해요.</p>
+        <div id="wizard"></div>
+      </section>
+
+      <button class="btn ghost danger wide" id="btnReset">모두 지우기</button>
+    </aside>
+
+    <section class="preview" id="preview" aria-label="활동지 미리보기"></section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <div class="overlay" id="overlay" hidden><div class="spinner"></div><p id="overlayMsg">PDF를 만드는 중…</p></div>
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <p id="modalMsg"></p>
+      <div class="modal-actions"><button class="btn ghost" id="modalNo">취소</button><button class="btn primary" id="modalYes">확인</button></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="js/header-images.js"></script>
+  <script src="vendor/html2canvas.min.js" defer></script>
+  <script src="vendor/jspdf.umd.min.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
